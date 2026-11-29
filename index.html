@@ -712,7 +712,7 @@
       var tdCat = document.createElement("td");
       var sel = document.createElement("select");
       sel.className = "cat-select";
-      CATEGORIES.forEach(function (c) {
+      CATEGORIES.filter(function (c) { return t.amount >= 0 || c !== CATEGORY_INCOME; }).forEach(function (c) {
         var opt = createEl("option", null, c);
         opt.value = c;
         if (c === t.category) opt.selected = true;
