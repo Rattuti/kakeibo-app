@@ -698,7 +698,14 @@
     var emptyMsg = document.getElementById("emptyMsg");
     emptyMsg.style.display = state.txns.length ? "none" : "block";
 
-    state.txns.forEach(function (t) {
+    // 複数CSVを順番に読み込むとアップロード順(口座ごとにまとまる)で表示され、日付が前後して読みづらいため、表示だけ日付の昇順に並べ替える(state.txns自体の順序・保存形式は変更しない)
+    var sorted = state.txns.slice().sort(function (a, b) {
+      if (a.date < b.date) return -1;
+      if (a.date > b.date) return 1;
+      return 0;
+    });
+
+    sorted.forEach(function (t) {
       var tr = document.createElement("tr");
 
       var tdDate = createEl("td", null, t.date);
