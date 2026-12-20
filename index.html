@@ -91,7 +91,6 @@
   .cmp-note { font-size: var(--fs-s); color: var(--muted); margin-bottom: 10px; }
   .cmp-providers { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
   .cmp-provider { background: var(--bg); border-radius: 6px; font-size: var(--fs-m); overflow: hidden; }
-  .cmp-provider .name { font-weight: 600; margin-bottom: 2px; }
   .cmp-provider-header {
     cursor: pointer;
     padding: 8px 10px;
@@ -656,7 +655,7 @@
     var list = document.getElementById("rulesList");
     list.innerHTML = "";
     if (!state.rules.length) {
-      list.appendChild(createEl("div", "hint", "ルールがありません。すべて「その他」に分類されます。"));
+      list.appendChild(createEl("div", "hint", "ルールがありません。収入(金額が0以上の取引)を除き、すべて「その他」に分類されます。"));
       return;
     }
     state.rules.forEach(function (rule, idx) {
